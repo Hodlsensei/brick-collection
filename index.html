@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brick Collection II</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 20vh;
+
+    /* =====================================================
+       👇 REPLACE 'YOUR-IMAGE-HERE.jpg' WITH YOUR IMAGE
+       Put the image in the same folder as this HTML file.
+       Example: url('brick-bg.jpg')
+       ===================================================== */
+    background-image: url('Brick collection.png');
+
+    background-size: cover;
+    background-position: center top;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.10) 0%,
+      rgba(0,0,0,0.15) 40%,
+      rgba(0,0,0,0.50) 100%
+    );
+  }
+
+  /* ── TIMER — centered at top ── */
+  .timer-section {
+    position: absolute;
+    top: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    text-align: center;
+  }
+
+  .timer-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: #c9a84c;
+    text-transform: uppercase;
+    margin-bottom: 0.45rem;
+  }
+
+  .countdown { display: flex; gap: 1.5rem; justify-content: center; }
+  .count-unit { text-align: center; }
+
+  .count-num {
+    font-family: 'Barlow', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #fff;
+    display: block;
+    min-width: 2ch;
+  }
+
+  .count-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    display: block;
+    margin-top: 5px;
+  }
+
+  /* ── FORM ── */
+  .form-wrap {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .form-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .input-row {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .input-row input {
+    width: 280px;
+    padding: 0.6rem 1rem;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.93);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.78rem;
+    color: #222;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .input-row input::placeholder {
+    color: #aaa;
+    text-align: center;
+  }
+
+  .input-row input:focus { background: #fff; }
+
+  .submit-btn {
+    padding: 0.6rem 1.2rem;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s;
+    white-space: nowrap;
+  }
+
+  .submit-btn:hover { background: #c9a84c; color: #1a1a1a; }
+
+  .success-msg {
+    display: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.76rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #c9a84c;
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="overlay"></div>
+
+  <div class="timer-section">
+    <p class="timer-label">Time Remaining</p>
+    <div class="countdown">
+      <div class="count-unit"><span class="count-num" id="days">07</span><span class="count-label">Days</span></div>
+      <div class="count-unit"><span class="count-num" id="hours">23</span><span class="count-label">Hours</span></div>
+      <div class="count-unit"><span class="count-num" id="mins">03</span><span class="count-label">Mins</span></div>
+      <div class="count-unit"><span class="count-num" id="secs">58</span><span class="count-label">Secs</span></div>
+    </div>
+  </div>
+
+
+  <div class="form-wrap">
+    <p class="form-heading" id="form-heading">Sign up for early access</p>
+    <div id="form-active">
+      <div class="input-row">
+        <input type="tel" id="phone-input" placeholder="Enter your phone number" />
+        <button class="submit-btn" onclick="handleSubmit()">Submit</button>
+      </div>
+      <p class="success-msg" id="success">You're on the list. See you at 5PM!</p>
+    </div>
+    <div id="form-closed" style="display:none; text-align:center;">
+      <p style="font-family:'Barlow Condensed',sans-serif; font-size:0.85rem; letter-spacing:0.2em; text-transform:uppercase; color:#fff; margin-bottom:0.4rem;">We're offline — back at 5:00 PM WAT</p>
+      <p style="font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:#c9a84c;">Reopening in: <span id="reopen-timer">--:--:--</span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // WAT = UTC+1
+  // Shutdown: May 15 08:00 WAT = 07:00 UTC
+  // Reopen:   May 15 17:00 WAT = 16:00 UTC
+  const shutdownTime = new Date('2026-05-15T07:00:00Z');
+  const reopenTime   = new Date('2026-05-15T16:00:00Z');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function formatDiff(diff) {
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    return pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+
+  function tick() {
+    const now = new Date();
+
+    // Before shutdown — count down to shutdown (drop time)
+    if (now < shutdownTime) {
+      const diff = shutdownTime - now;
+      document.getElementById('days').textContent  = pad(Math.floor(diff / 86400000));
+      document.getElementById('hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById('mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById('secs').textContent  = pad(Math.floor((diff % 60000) / 1000));
+      document.getElementById('form-active').style.display = 'block';
+      document.getElementById('form-closed').style.display = 'none';
+      document.getElementById('form-heading').textContent  = 'Sign up for early access';
+    }
+
+    // Between shutdown and reopen — show closed message, count to reopen
+    else if (now >= shutdownTime && now < reopenTime) {
+      ['days','hours','mins','secs'].forEach(id => document.getElementById(id).textContent = '00');
+      document.getElementById('form-active').style.display = 'none';
+      document.getElementById('form-closed').style.display = 'block';
+      document.getElementById('form-heading').textContent  = 'Collection drops today';
+      const diff = reopenTime - now;
+      document.getElementById('reopen-timer').textContent = formatDiff(diff);
+    }
+
+    // After reopen — collection is live
+    else {
+      ['days','hours','mins','secs'].forEach(id => document.getElementById(id).textContent = '00');
+      document.getElementById('form-active').style.display = 'none';
+      document.getElementById('form-closed').style.display = 'block';
+      document.getElementById('form-heading').textContent  = 'Collection is live!';
+      document.getElementById('form-closed').innerHTML = '<p style="font-family:\'Barlow Condensed\',sans-serif; font-size:1rem; letter-spacing:0.2em; text-transform:uppercase; color:#c9a84c;">Shop now at KNWTR.com</p>';
+    }
+  }
+
+  tick(); setInterval(tick, 1000);
+
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwy3jIWwbJ62PTOJrmukXJIEoevOX2ou1mOVyF_ZmTySRa2Y23qh4SrTu0iuQl-pKpf/exec';
+
+  function handleSubmit() {
+    const phone = document.getElementById('phone-input').value.trim();
+    if (!phone) return;
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: phone })
+    });
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('phone-input').value = '';
+  }
+</script>
+</body>
+</html>
